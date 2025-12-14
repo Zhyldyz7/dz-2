@@ -76,3 +76,37 @@ resetBtn.addEventListener('click', () => {
         secondsDisplay.textContent = seconds;
     }, 300);
 });
+
+
+
+// 2. Модальное окно при скролле до конца страницы
+const modal = document.querySelector('.modal');
+const closeModal = modal.querySelector('.modal_close');
+
+const openModal = () => {
+    modal.classList.add('show');
+};
+
+const closeModalFunc = () => {
+    modal.classList.remove('show');
+};
+
+closeModal.addEventListener('click', closeModalFunc);
+
+const handleScroll = () => {
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+        openModal();
+        window.removeEventListener('scroll', handleScroll);
+    }
+};
+
+window.addEventListener('scroll', handleScroll);
+
+setTimeout(() => {
+    if (!modal.classList.contains('show')) {
+        openModal();
+    }
+}, 10000);
+
+
+

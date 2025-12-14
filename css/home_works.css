@@ -227,3 +227,21 @@
     height: 100%;
     object-fit: cover;
 }
+
+
+/* Модальное окно с плавным появлением */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
